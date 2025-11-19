@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"html/template"
 	"io"
 	"log"
@@ -63,8 +64,21 @@ func main() {
 
 	// Template Renderer
 	t := &Template{
-		templates: template.Must(template.ParseGlob("web/templates/*.html")),
+		templates: make(map[string]*template.Template),
 	}
+
+	// Pre-parse template combinations
+	// Home
+	t.templates["home.html"] = template.Must(template.ParseFiles("web/templates/layout.html", "web/templates/home.html"))
+	// History
+	t.templates["history.html"] = template.Must(template.ParseFiles("web/templates/layout.html", "web/templates/history.html"))
+	// Detail
+	t.templates["detail.html"] = template.Must(template.ParseFiles("web/templates/layout.html", "web/templates/detail.html"))
+	// Page Detail
+	t.templates["page_detail.html"] = template.Must(template.ParseFiles("web/templates/layout.html", "web/templates/page_detail.html"))
+	// Progress Widget (Partial)
+	t.templates["progress_widget.html"] = template.Must(template.ParseFiles("web/templates/progress_widget.html"))
+
 	e.Renderer = t
 
 	// Static files
@@ -87,9 +101,14 @@ func main() {
 }
 
 type Template struct {
-	templates *template.Template
+	templates map[string]*template.Template
 }
 
 func (t *Template) Render(w io.Writer, name string, data interface{}, c echo.Context) error {
-	return t.templates.ExecuteTemplate(w, name, data)
+	tmpl, ok := t.templates[name]
+	if !ok {
+		return fmt.Errorf("template not found: %s", name)
+	}
+	// Execute the first parsed file (which is layout.html for pages, or the file itself for partials)
+	return tmpl.Execute(w, data)
 }
