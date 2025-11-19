@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO & Analytics Checker</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script src="https://unpkg.com/htmx.org/dist/ext/sse.js"></script>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="glass" style="position: sticky; top: 0; z-index: 40; padding: 1rem 0;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; padding: 0 2rem;">
+            <a href="/" style="font-size: 1.5rem; font-weight: 700; background: linear-gradient(to right, #3b82f6, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                SEO Checker
+            </a>
+            <div style="display: flex; gap: 1rem;">
+                <a href="/" class="btn btn-secondary" style="border: none; background: transparent;">New Check</a>
+                <a href="/history" class="btn btn-secondary" style="border: none; background: transparent;">History</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container fade-in" style="margin-top: 2rem;">
+        {{template "content" .}}
+    </main>
+
+    <!-- Floating Progress Widget Container -->
+    <div id="progress-widget-container" hx-ext="sse" sse-connect="/progress" sse-swap="message">
+        <!-- Widget content will be injected here -->
+    </div>
+
+    <script>
+        // Add global HTMX error handling if needed
+        document.body.addEventListener('htmx:beforeSwap', function(evt) {
+            if(evt.detail.xhr.status === 404){
+                alert("Error: Could not find resource");
+            } else if(evt.detail.xhr.status >= 500){
+                alert("Server Error");
+            }
+        });
+    </script>
+</body>
+</html>

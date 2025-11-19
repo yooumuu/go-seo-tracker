@@ -1,0 +1,49 @@
+{{define "content"}}
+<div
+    style="min-height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+    <h1
+        style="font-size: 3rem; margin-bottom: 2rem; background: linear-gradient(to right, #3b82f6, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        Analyze Your Website
+    </h1>
+
+    <div class="card glass" style="width: 100%; max-width: 600px; padding: 2rem;">
+        <form hx-post="/check" hx-target="#progress-widget-container" hx-swap="innerHTML">
+            <div style="margin-bottom: 1.5rem;">
+                <input type="url" name="url" placeholder="Enter website URL (e.g., https://example.com)" required
+                    class="input" style="font-size: 1.2rem; padding: 1rem;">
+            </div>
+
+            <div style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 1.5rem;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="radio" name="mode" value="single" checked>
+                    <span style="color: var(--text-color);">Single Page</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="radio" name="mode" value="site">
+                    <span style="color: var(--text-color);">Full Site</span>
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem;">
+                Start Analysis
+            </button>
+        </form>
+    </div>
+
+    <div
+        style="margin-top: 3rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; width: 100%; max-width: 900px;">
+        <div class="card glass">
+            <h3 style="color: var(--primary-color);">SEO Metrics</h3>
+            <p style="color: var(--secondary-color);">Check title, meta tags, headings, and more.</p>
+        </div>
+        <div class="card glass">
+            <h3 style="color: var(--accent-color);">Link Health</h3>
+            <p style="color: var(--secondary-color);">Identify broken links and internal/external distribution.</p>
+        </div>
+        <div class="card glass">
+            <h3 style="color: var(--success-color);">Analytics</h3>
+            <p style="color: var(--secondary-color);">Verify Mixpanel and Google Analytics implementation.</p>
+        </div>
+    </div>
+</div>
+{{end}}

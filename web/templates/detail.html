@@ -1,0 +1,54 @@
+{{define "content"}}
+<div style="padding-top: 2rem;">
+    <div style="margin-bottom: 2rem;">
+        <a href="/history"
+            style="color: var(--secondary-color); display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+            ← Back to History
+        </a>
+        <h1 style="font-size: 2rem; margin: 0;">{{.URL}}</h1>
+        <div style="color: var(--secondary-color); margin-top: 0.5rem;">
+            {{.Mode}} Check • {{.CreatedAt.Format "Jan 02, 2006 15:04"}} • {{.Status}}
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+        <div class="card glass">
+            <div style="font-size: 0.9rem; color: var(--secondary-color); margin-bottom: 0.5rem;">Total Pages</div>
+            <div style="font-size: 2rem; font-weight: 700; color: white;">{{.Processed}}</div>
+        </div>
+        <!-- Add more summary metrics here if available -->
+    </div>
+
+    <!-- Pages List -->
+    <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem;">Pages Analyzed</h2>
+    <div style="display: grid; gap: 1rem;">
+        {{range .Pages}}
+        <a href="/history/{{$.ID}}/page/{{.ID}}" class="card glass"
+            style="display: flex; justify-content: space-between; align-items: center; text-decoration: none; color: inherit; transition: background 0.2s;">
+            <div style="flex: 1; min-width: 0; margin-right: 1rem;">
+                <div
+                    style="font-weight: 500; color: white; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                    {{if .Title}}{{.Title}}{{else}}{{.URL}}{{end}}
+                </div>
+                <div
+                    style="font-size: 0.85rem; color: var(--secondary-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                    {{.URL}}
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 2rem; align-items: center;">
+                <div style="text-align: center;">
+                    <div style="font-size: 0.8rem; color: var(--secondary-color);">Status</div>
+                    <div
+                        style="font-weight: 600; color: {{if eq .Status 200}}var(--success-color){{else}}var(--error-color){{end}};">
+                        {{.Status}}</div>
+                </div>
+                <!-- Add mini indicators for SEO/Analytics here -->
+            </div>
+        </a>
+        {{end}}
+    </div>
+</div>
+{{end}}

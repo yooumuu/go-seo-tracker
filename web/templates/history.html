@@ -1,0 +1,42 @@
+{{define "content"}}
+<div style="padding-top: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1 style="font-size: 2rem; margin: 0;">Analysis History</h1>
+
+        <form action="/history" method="get" style="display: flex; gap: 1rem;">
+            <input type="text" name="search" placeholder="Search URL..." class="input" style="width: 300px;">
+            <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+    </div>
+
+    <div style="display: grid; gap: 1rem;">
+        {{range .Checks}}
+        <a href="/history/{{.ID}}" class="card glass"
+            style="display: flex; justify-content: space-between; align-items: center; transition: transform 0.2s; text-decoration: none; color: inherit;">
+            <div>
+                <div style="font-weight: 600; font-size: 1.1rem; color: white; margin-bottom: 0.25rem;">{{.URL}}</div>
+                <div style="font-size: 0.9rem; color: var(--secondary-color);">
+                    <span
+                        style="text-transform: capitalize; background: rgba(255,255,255,0.1); padding: 0.1rem 0.5rem; border-radius: 4px;">{{.Mode}}</span>
+                    • {{.CreatedAt.Format "Jan 02, 2006 15:04"}}
+                </div>
+            </div>
+
+            <div style="text-align: right;">
+                <div style="font-size: 1.5rem; font-weight: 700; color: var(--primary-color);">{{.Processed}} <span
+                        style="font-size: 0.9rem; font-weight: 400; color: var(--secondary-color);">pages</span></div>
+                <div style="font-size: 0.9rem; color: {{if eq .Status " completed"}}var(--success-color){{else if eq
+                    .Status "failed" }}var(--error-color){{else}}var(--warning-color){{end}};">
+                    {{.Status}}
+                </div>
+            </div>
+        </a>
+        {{else}}
+        <div class="card glass" style="text-align: center; padding: 3rem;">
+            <p style="color: var(--secondary-color);">No analysis history found.</p>
+            <a href="/" class="btn btn-primary" style="margin-top: 1rem;">Start New Check</a>
+        </div>
+        {{end}}
+    </div>
+</div>
+{{end}}

@@ -1,0 +1,114 @@
+{{define "content"}}
+<div style="padding-top: 2rem;">
+    <div style="margin-bottom: 2rem;">
+        <a href="/history/{{.CheckID}}"
+            style="color: var(--secondary-color); display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+            ← Back to Check Overview
+        </a>
+        <h1 style="font-size: 1.5rem; margin: 0; word-break: break-all;">{{.URL}}</h1>
+        <div style="margin-top: 0.5rem; display: flex; gap: 1rem;">
+            <span
+                style="padding: 0.25rem 0.75rem; border-radius: 1rem; background: {{if eq .Status 200}}rgba(16, 185, 129, 0.2){{else}}rgba(239, 68, 68, 0.2){{end}}; color: {{if eq .Status 200}}var(--success-color){{else}}var(--error-color){{end}}; font-size: 0.9rem; font-weight: 600;">
+                Status: {{.Status}}
+            </span>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+
+        <!-- SEO Metrics -->
+        <div class="card glass">
+            <h3
+                style="color: var(--primary-color); margin-top: 0; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem; margin-bottom: 1rem;">
+                SEO Metrics</h3>
+
+            <div style="display: grid; gap: 1rem;">
+                <div>
+                    <div style="font-size: 0.85rem; color: var(--secondary-color);">Title ({{.SEOMetric.TitleLength}}
+                        chars)</div>
+                    <div style="color: white;">{{if .Title}}{{.Title}}{{else}}<span
+                            style="color: var(--secondary-color); font-style: italic;">Missing</span>{{end}}</div>
+                </div>
+
+                <div>
+                    <div style="font-size: 0.85rem; color: var(--secondary-color);">Meta Description
+                        ({{.SEOMetric.DescriptionLength}} chars)</div>
+                    <div style="color: white;">{{if
+                        .SEOMetric.MetaDescription}}{{.SEOMetric.MetaDescription}}{{else}}<span
+                            style="color: var(--secondary-color); font-style: italic;">Missing</span>{{end}}</div>
+                </div>
+
+                <div>
+                    <div style="font-size: 0.85rem; color: var(--secondary-color);">H1 ({{.SEOMetric.H1Count}} found)
+                    </div>
+                    <div style="color: white;">{{if .SEOMetric.H1}}{{.SEOMetric.H1}}{{else}}<span
+                            style="color: var(--secondary-color); font-style: italic;">Missing</span>{{end}}</div>
+                </div>
+
+                <div>
+                    <div style="font-size: 0.85rem; color: var(--secondary-color);">Canonical</div>
+                    <div style="color: white; word-break: break-all;">{{if
+                        .SEOMetric.Canonical}}{{.SEOMetric.Canonical}}{{else}}<span
+                            style="color: var(--secondary-color); font-style: italic;">Missing</span>{{end}}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics -->
+        <div class="card glass">
+            <h3
+                style="color: var(--success-color); margin-top: 0; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem; margin-bottom: 1rem;">
+                Analytics & Tracking</h3>
+
+            {{if .TrackingEvents}}
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                {{range .TrackingEvents}}
+                <span
+                    style="padding: 0.25rem 0.75rem; border-radius: 0.5rem; background: rgba(255,255,255,0.1); font-size: 0.9rem;">
+                    {{.Type}}
+                </span>
+                {{end}}
+            </div>
+            {{else}}
+            <p style="color: var(--secondary-color);">No tracking scripts detected.</p>
+            {{end}}
+        </div>
+
+        <!-- Links -->
+        <div class="card glass" style="grid-column: 1 / -1;">
+            <h3
+                style="color: var(--accent-color); margin-top: 0; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem; margin-bottom: 1rem;">
+                Links Found ({{len .Links}})</h3>
+
+            <div style="max-height: 400px; overflow-y: auto;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+                    <thead>
+                        <tr style="text-align: left; color: var(--secondary-color);">
+                            <th style="padding: 0.5rem;">URL</th>
+                            <th style="padding: 0.5rem;">Text</th>
+                            <th style="padding: 0.5rem;">Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{range .Links}}
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <td style="padding: 0.5rem; word-break: break-all;"><a href="{{.URL}}"
+                                    target="_blank">{{.URL}}</a></td>
+                            <td style="padding: 0.5rem;">{{.Text}}</td>
+                            <td style="padding: 0.5rem;">
+                                <span style="padding: 0.1rem 0.4rem; border-radius: 4px; background: {{if eq .Type "
+                                    internal"}}rgba(59, 130, 246, 0.2){{else}}rgba(139, 92, 246, 0.2){{end}}; font-size:
+                                    0.8rem;">
+                                    {{.Type}}
+                                </span>
+                            </td>
+                        </tr>
+                        {{end}}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+{{end}}

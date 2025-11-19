@@ -1,0 +1,48 @@
+<div id="progress-widget" class="glass fade-in" style="padding: 1rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+        <h4 style="margin: 0; font-size: 0.9rem;">Analysis in Progress</h4>
+        <span class="spinner"
+            style="width: 12px; height: 12px; border: 2px solid var(--primary-color); border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite;"></span>
+    </div>
+
+    <div style="font-size: 0.8rem; color: var(--secondary-color); margin-bottom: 0.5rem;">
+        Checking: <span style="color: white;">{{.URL}}</span>
+    </div>
+
+    <div style="background: rgba(255,255,255,0.1); height: 4px; border-radius: 2px; overflow: hidden;">
+        <div id="progress-bar-{{.ID}}"
+            style="height: 100%; background: var(--primary-color); width: 0%; transition: width 0.3s;"></div>
+    </div>
+
+    <div id="progress-stats-{{.ID}}"
+        style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-top: 0.5rem; color: var(--secondary-color);">
+        <span>Processed: <span id="processed-count-{{.ID}}">0</span></span>
+        <span>Status: {{.Status}}</span>
+    </div>
+
+    <!-- SSE Listener for this specific check -->
+    <div hx-ext="sse" sse-connect="/progress" sse-swap="message">
+        <!-- Updates will be swapped here or handled via JS -->
+    </div>
+</div>
+
+<style>
+    @keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+</style>
+
+<script>
+    // Simple script to handle progress updates if SSE sends raw HTML or JSON
+    // For this demo, we might rely on HTMX swapping or custom event handling
+    // But since we are using hx-ext="sse", we can listen for events
+
+    document.body.addEventListener('htmx:sseMessage', function (e) {
+        // Parse the data if it's JSON or update DOM directly
+        // The server sends: <div id='progress-%d'>Processed: %d</div>
+        // We might want to update the progress bar width based on processed count
+        // For now, let's just let the server update the text
+    });
+</script>
